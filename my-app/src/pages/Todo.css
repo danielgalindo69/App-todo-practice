@@ -1,0 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+.todo-page {
+    min-height: 100vh;
+    background: #080808;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    padding: 60px 20px;
+}
+
+.todo-container {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.todo-header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #ffffff, #aaaaaa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+}
+
+.todo-header p {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.95rem;
+}
+
+.todo-error {
+    background: rgba(255, 69, 58, 0.1);
+    border: 1px solid rgba(255, 69, 58, 0.3);
+    padding: 16px 20px;
+    border-radius: 12px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    color: #ff453a;
+}
+
+.todo-error span {
+    font-size: 1.5rem;
+}
+
+.todo-error p {
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.todo-form {
+    display: flex;
+    gap: 12px;
+}
+
+.todo-form input {
+    flex: 1;
+    background: #111113;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 16px 20px;
+    color: #fff;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+.todo-form input:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05);
+}
+
+.todo-form input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.todo-form button {
+    background: #fff;
+    color: #000;
+    border: none;
+    border-radius: 12px;
+    padding: 0 32px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.todo-form button:hover:not(:disabled) {
+    background: #e0e0e0;
+    transform: translateY(-2px);
+}
+
+.todo-form button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.todo-board {
+    min-height: 300px;
+}
+
+.todo-loading,
+.todo-empty {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.3);
+    padding: 60px 0;
+    font-size: 0.95rem;
+    background: #111113;
+    border-radius: 16px;
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.task-card {
+    background: #111113;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.task-card:hover {
+    transform: translateX(4px);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Colores de estado en el borde izquierdo */
+.status-progress {
+    border-left: 4px solid #00d4ff;
+}
+
+.status-completed {
+    border-left: 4px solid #30d158;
+    opacity: 0.7;
+}
+
+.status-cancelled {
+    border-left: 4px solid #ff453a;
+    opacity: 0.5;
+}
+
+.task-content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.task-title {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: #fff;
+}
+
+.status-completed .task-title,
+.status-cancelled .task-title {
+    text-decoration: line-through;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.task-meta {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.task-date {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.task-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.status-progress .task-badge {
+    color: #00d4ff;
+    background: rgba(0, 212, 255, 0.1);
+}
+
+.status-completed .task-badge {
+    color: #30d158;
+    background: rgba(48, 209, 88, 0.1);
+}
+
+.status-cancelled .task-badge {
+    color: #ff453a;
+    background: rgba(255, 69, 58, 0.1);
+}
+
+.task-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-state {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-state:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.btn-state.active {
+    pointer-events: none;
+}
+
+.btn-progress.active {
+    background: rgba(0, 212, 255, 0.2);
+    color: #00d4ff;
+    border-color: rgba(0, 212, 255, 0.3);
+}
+
+.btn-completed.active {
+    background: rgba(48, 209, 88, 0.2);
+    color: #30d158;
+    border-color: rgba(48, 209, 88, 0.3);
+}
+
+.btn-cancelled.active {
+    background: rgba(255, 69, 58, 0.2);
+    color: #ff453a;
+    border-color: rgba(255, 69, 58, 0.3);
+}

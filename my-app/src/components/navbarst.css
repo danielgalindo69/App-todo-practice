@@ -1,0 +1,268 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* =========================================
+   KEYFRAMES — Animaciones
+   ========================================= */
+
+/* Gradiente oscuro en loop */
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Entrada del navbar desde arriba */
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Efecto shimmer en el logo */
+@keyframes shimmer {
+    0% {
+        background-position: -200% center;
+    }
+
+    100% {
+        background-position: 200% center;
+    }
+}
+
+/* Pulso sutil de la sombra inferior */
+@keyframes glowPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.6), 0 0 0px rgba(255, 255, 255, 0.03);
+    }
+
+    50% {
+        box-shadow: 0 4px 40px rgba(0, 0, 0, 0.8), 0 0 10px rgba(255, 255, 255, 0.06);
+    }
+}
+
+/* =========================================
+   HEADER
+   ========================================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    animation: slideDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* =========================================
+   NAV — Contenedor principal
+   ========================================= */
+
+nav {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1c1c1e 25%, #2a2a2e 50%, #111114 75%, #0a0a0a 100%);
+    background-size: 400% 400%;
+    animation:
+        gradientShift 10s ease infinite,
+        glowPulse 4s ease-in-out infinite;
+
+    color: white;
+    padding: 0 48px;
+    min-height: 76px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-family: 'Inter', sans-serif;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* =========================================
+   LOGO / TÍTULO
+   ========================================= */
+
+nav h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: default;
+    user-select: none;
+
+    /* Texto con gradiente animado */
+    background: linear-gradient(120deg,
+            #ffffff 0%,
+            #aaaaaa 30%,
+            #ffffff 50%,
+            #888888 70%,
+            #ffffff 100%);
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+
+    animation: shimmer 4s linear infinite;
+
+    transition: letter-spacing 0.4s ease;
+}
+
+nav h2:hover {
+    letter-spacing: 5px;
+}
+
+/* =========================================
+   LISTA DE NAVEGACIÓN
+   ========================================= */
+
+ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 36px;
+}
+
+/* =========================================
+   ITEMS DE NAVEGACIÓN
+   ========================================= */
+
+ul li {
+    position: relative;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    color: rgba(255, 255, 255, 0.6);
+    padding: 8px 4px;
+
+    transition:
+        color 0.35s ease,
+        transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+        text-shadow 0.35s ease;
+}
+
+/* Hover — levita y brilla */
+ul li:hover {
+    color: #ffffff;
+    transform: translateY(-3px);
+    text-shadow:
+        0 0 12px rgba(255, 255, 255, 0.6),
+        0 0 24px rgba(255, 255, 255, 0.2);
+}
+
+/* Línea inferior que se expande desde el centro */
+ul li::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 1.5px;
+    border-radius: 999px;
+
+    background: linear-gradient(90deg, transparent, #ffffff, transparent);
+    transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+ul li:hover::after {
+    width: 100%;
+}
+
+/* Punto luminoso superior que aparece en hover */
+ul li::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow:
+        0 0 6px rgba(255, 255, 255, 0.9),
+        0 0 18px rgba(255, 255, 255, 0.5),
+        0 0 32px rgba(255, 255, 255, 0.2);
+
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+ul li:hover::before {
+    transform: translateX(-50%) scale(1);
+}
+
+/* =========================================
+   NAVLINK — Estilos del anchor
+   ========================================= */
+
+ul li a {
+    color: inherit;
+    text-decoration: none;
+    display: block;
+    padding: 8px 4px;
+    transition: color 0.35s ease;
+}
+
+/* Ruta activa — resaltada con blanco puro */
+ul li a.active {
+    color: #ffffff;
+    text-shadow:
+        0 0 10px rgba(255, 255, 255, 0.5),
+        0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+ul li a.active::after {
+    width: 100%;
+}
+
+/* =========================================
+   PÁGINAS PLACEHOLDER
+   ========================================= */
+
+.page-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 76px);
+    gap: 16px;
+    color: #fff;
+    background: #111;
+    font-family: 'Inter', sans-serif;
+    text-align: center;
+    padding: 40px;
+}
+
+.page-wrapper h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, #ffffff, #888888);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.page-wrapper p {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 1rem;
+    max-width: 500px;
+    line-height: 1.7;
+}
